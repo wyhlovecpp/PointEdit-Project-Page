@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Move, rotate, resize, articulate, insert and remove objects with sparse control points. Explore PointEdit on real photographs from the researchers at UC Santa Cruz and Adobe Research."
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="theme-color" content="#faf9f6" />
+    <title>PointEdit · Precise and Intuitive Image Editing with Sparse Control Points</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" crossorigin href="assets/fonts/dm-sans.woff2" type="font/woff2" />
+    <link rel="preload" as="image" href="assets/preview_cases/v5e_wm_61714140_rotate_0/input.png" />
+    <link rel="stylesheet" href="style.css?v=1219e" />
+  </head>
+  <body id="top">
+    <a class="skip" href="#content">Skip to examples</a>
+    <nav class="nav" aria-label="Main">
+      <div class="wrap">
+        <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>PointEdit</a>
+        <div class="nav-links" id="links">
+          <a href="#examples">Examples</a><a href="#demo">Film</a><a href="#gallery">Gallery</a
+          ><a href="#compare">Comparison</a><a href="#numbers">Results</a><a href="#resources">Resources</a>
+        </div>
+        <a class="paper-link" data-release-link="paper" target="_blank" rel="noopener" hidden
+          >Paper <span aria-hidden="true">↗</span></a
+        >
+        <button class="menu" aria-controls="links" aria-expanded="false">Menu</button>
+      </div>
+    </nav>
+    <header class="hero wrap">
+      <div class="intro">
+        <div class="logos" aria-label="UC Santa Cruz and Adobe Research">
+          <img src="assets/marks/uc-santa-cruz-white.png" alt="UC Santa Cruz" width="2179" height="447" />
+          <span></span>
+          <img src="assets/marks/adobe-research-white.svg" alt="Adobe Research" width="186" height="31" />
+        </div>
+        <h1>PointEdit</h1>
+        <p class="subtitle">Precise and intuitive image editing<br />with sparse control points</p>
+        <div class="actions">
+          <a class="btn primary" id="watch" href="#demo"
+            ><i class="play" aria-hidden="true"></i>Watch demo <small>1:06</small></a
+          >
+          <a class="btn" href="#examples">Explore edits <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="cover">
+        <div class="scene" id="scene" aria-label="Interactive preview of saved PointEdit results"></div>
+        <div class="cover-tools">
+          <div><span id="sceneNum" class="mono"></span><button id="sceneName" aria-live="polite"></button></div>
+          <div class="arrows">
+            <button type="button" class="back" aria-label="Previous edit">←</button>
+            <button type="button" class="next" aria-label="Next edit">→</button>
+          </div>
+        </div>
+      </div>
+      <div class="credits">
+        <div class="authors">
+          <span>Yuhan Wang<sup>1,*</sup></span> <span>Zhiqin Chen<sup>2</sup></span>
+          <span>Zhen Chen<sup>2</sup></span> <span>Siddhartha Chaudhuri<sup>2</sup></span>
+          <span>Mike Roberts<sup>2</sup></span> <span>Matthew Fisher<sup>2</sup></span>
+          <span>Yiran Xu<sup>2</sup></span> <span>Yuqian Zhou<sup>2</sup></span>
+          <span>Zhe Lin<sup>2</sup></span> <span>Yuyin Zhou<sup>1</sup></span>
+          <span>Soo Ye Kim<sup>2,†</sup></span>
+        </div>
+        <p>
+          <span><sup>1</sup> UC Santa Cruz</span><span><sup>2</sup> Adobe Research</span>
+        </p>
+        <p>
+          <span>* Work done during an internship at Adobe Research</span><span>† Corresponding author</span>
+        </p>
+      </div>
+    </header>
+    <main id="content">
+      <section id="examples" class="block wrap">
+        <div class="heading">
+          <div>
+            <p class="eyebrow">Interactive examples</p>
+            <h2>Edit by pointing</h2>
+          </div>
+          <p class="lede">
+            Match each dot to the ring of the same color. For removal, dots mark what to erase.
+          </p>
+        </div>
+        <div class="row">
+          <div class="chips" id="kinds" aria-label="Choose a type of edit"></div>
+          <div class="tools" id="tools"></div>
+        </div>
+        <div class="studio" id="studio"></div>
+        <div class="reel" id="reel" aria-label="Select an example"></div>
+      </section>
+      <section class="cinema" id="demo">
+        <div class="wrap">
+          <div class="heading">
+            <div>
+              <p class="eyebrow">Demonstration</p>
+              <h2>Six edits in motion</h2>
+            </div>
+            <p class="lede">
+              One drag moves a cabinet. With a stationary point on the upper drawer, the same drag opens only
+              the lower one.
+            </p>
+          </div>
+          <div class="row">
+            <span class="film-info">1:06 &nbsp;·&nbsp; 1080p &nbsp;·&nbsp; English captions</span>
+            <a class="download" download="PointEdit.mp4" id="download" href="assets/media/film.mp4?v=5"
+              >Download film ↓</a
+            >
+          </div>
+          <div class="theater" id="theater">
+            <video
+              id="player"
+              controls
+              preload="none"
+              playsinline
+              poster="assets/media/poster.jpg?v=3"
+              width="1920"
+              height="1080"
+              aria-label="PointEdit demo"
+            >
+              <source src="assets/media/film.mp4?v=5" type="video/mp4" />
+              <track kind="captions" label="English" srclang="en" src="assets/media/film.vtt" />
+            </video>
+            <button id="playFilm" aria-label="Play PointEdit short film" hidden>
+              <img src="assets/media/poster.jpg?v=3" loading="lazy" alt="" width="1920" height="1080" />
+              <i class="playIcon" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div id="chapters" aria-label="Jump to chapter"></div>
+          <p class="production">
+            Screen recordings and point replays from saved PointEdit edits. Narration synthesized with Chatterbox.
+          </p>
+        </div>
+      </section>
+      <section class="block wrap" id="gallery">
+        <div class="heading">
+          <div>
+            <p class="eyebrow">Selected work</p>
+            <h2>Gallery</h2>
+          </div>
+          <p class="lede">
+            Choose an edit to see the input, control points and result. Insertion examples also include the
+            reference image.
+          </p>
+        </div>
+        <div class="row">
+          <div class="chips" id="gallerySources" aria-label="Filter by source"></div>
+          <span id="tally" aria-live="polite"></span>
+        </div>
+        <div class="chips" id="galleryFilter" aria-label="Filter by edit type"></div>
+        <div class="masonry" id="galleryGrid"></div>
+        <button id="more" class="btn">Show more edits ↓</button>
+      </section>
+      <section class="block wrap" id="compare">
+        <div class="heading">
+          <div>
+            <p class="eyebrow">Visual comparison</p>
+            <h2>Five editors, one task</h2>
+          </div>
+          <p class="lede">
+            Rings show the requested positions. Each editor receives the same task through its supported
+            interface.
+          </p>
+        </div>
+        <div id="compareStudio"></div>
+      </section>
+      <section id="pairing" class="block wrap" aria-labelledby="pairHeading">
+        <div>
+          <p class="eyebrow">How it works</p>
+          <h2 id="pairHeading">Which point goes where?</h2>
+          <p class="lede">
+            PointEdit encodes each point at its image location. A shared index links each source to its target.
+            Try changing those links while keeping every point in place.
+          </p>
+          <p class="lede">
+            Across 709 edits with target points, cycling the target indices reduced point accuracy (PCK@1%) from
+            <strong>52.16%</strong> to <strong>23.74%</strong>.
+          </p>
+        </div>
+        <figure class="pair-figure">
+          <svg id="pairMap" viewBox="0 0 480 224" aria-hidden="true"></svg>
+          <figcaption>
+            <div class="chips" id="pairModes" aria-label="Point pairing"></div>
+            <output id="pairScore" aria-live="polite"></output>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="block wrap" id="numbers">
+        <p class="eyebrow">Benchmark results</p>
+        <h2>From renders to photographs</h2>
+        <p class="training-note">
+          We trained both models on 5.6 million rendered pairs. PointEdit (FLUX.3) achieves the highest edit
+          precision on both benchmarks.
+        </p>
+        <div id="chart"></div>
+      </section>
+      <section class="block wrap" id="public">
+        <div class="heading">
+          <div>
+            <p class="eyebrow">Table 4</p>
+            <h2>Public benchmarks</h2>
+          </div>
+          <p class="lede">
+            Each row compares PointEdit on FLUX.2 with a prior method using the metric for that task. The arrow
+            indicates which direction is better.
+          </p>
+        </div>
+        <div class="table-scroll">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th>Dataset</th>
+                <th>Task</th>
+                <th>Metric</th>
+                <th>Prior method</th>
+                <th>Prior score</th>
+                <th>PointEdit</th>
+              </tr>
+            </thead>
+            <tbody id="publicGrid"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="block wrap" id="resources">
+        <p class="eyebrow">Resources</p>
+        <h2>Use PointEdit</h2>
+        <dl class="resources">
+          <div>
+            <dt>Code</dt>
+            <dd>FLUX.2 inference, reference training, evaluation and Blender tools.</dd>
+            <dd>
+              <a data-release-link="code" hidden>GitHub ↗</a
+              ><span data-release-pending="code">Coming soon</span>
+            </dd>
+          </div>
+          <div>
+            <dt>Model</dt>
+            <dd>PointEdit weights for FLUX.2 [klein] 4B.</dd>
+            <dd>
+              <a data-release-link="model" hidden>Hugging Face ↗</a
+              ><span data-release-pending="model">Coming soon</span>
+            </dd>
+          </div>
+          <div>
+            <dt>Benchmarks</dt>
+            <dd>
+              PointEdit-Real and public benchmark annotations, with FLUX.2 outputs. Training data will remain
+              private.
+            </dd>
+            <dd>
+              <a data-release-link="dataset" hidden>Hugging Face ↗</a
+              ><span data-release-pending="dataset">Coming soon</span>
+            </dd>
+          </div>
+        </dl>
+      </section>
+      <section id="cite" class="wrap">
+        <div class="row">
+          <h3>Citation</h3>
+          <button class="btn" id="bibCopy" type="button">Copy BibTeX</button>
+        </div>
+        <pre class="mono" id="bibText">
+@misc{wang2026pointedit,
+  title  = {PointEdit: Precise and Intuitive Image Editing with Sparse Control Points},
+  author = {Wang, Yuhan and Chen, Zhiqin and Chen, Zhen and
+            Chaudhuri, Siddhartha and Roberts, Mike and Fisher, Matthew and
+            Xu, Yiran and Zhou, Yuqian and Lin, Zhe and Zhou, Yuyin and Kim, Soo Ye},
+  year   = {2026}
+}</pre>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>PointEdit</a
+      ><a href="#top">Back to top ↑</a>
+    </footer>
+    <dialog id="lightbox" aria-labelledby="caseTitle">
+      <div class="row">
+        <h3 id="caseTitle"></h3>
+        <div class="arrows">
+          <button aria-label="Previous photograph">←</button><button aria-label="Next photograph">→</button
+          ><button aria-label="Close" class="close">×</button>
+        </div>
+      </div>
+      <div id="caseDetail"></div>
+    </dialog>
+    <noscript
+      >Enable JavaScript for the interactive examples.
+      <a href="assets/media/film.mp4?v=5">Watch the film</a>.</noscript
+    >
+    <script src="assets/preview_cases.js?v=1219e" defer></script>
+    <script src="app.js?v=1219e" defer></script>
+    <script src="release-links.js" defer></script>
+  </body>
+</html>
