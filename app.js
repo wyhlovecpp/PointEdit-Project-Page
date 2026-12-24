@@ -731,7 +731,7 @@
     node(
       'p',
       'chart-note',
-      'We evaluated Nano Banana 3 after the paper on the same 879 edits. Both Nano Banana versions received the instruction, a five-point visual guide and a mask. Version 3 also received numeric coordinates.',
+      'We evaluated both Nano Banana versions on the same 879 edits. Both received the instruction, a five-point visual guide and a mask. Version 3 also received numeric coordinates.',
     ),
   );
   const tableButtons = ['PointEdit-Real', 'PointEdit-Render'].map((name, index) => {
